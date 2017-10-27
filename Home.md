@@ -69,7 +69,7 @@ After cleaning data, the module produces two scatter plot, showing all cells in 
 
 \includegraphics[width=0.5\textwidth]{Raw_Cellplot.pdf}
 
-![Filtered_cellplot](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/raw/master/Images/Filtered_cellplot.pdf)
+![Filtered_cellplot](Single-cell-RNA-seq/Images/Filtered_cellplot.pdf )
 
 The first one, show all cells, and filtering threshold. Cells in red are those being eliminated. The second one shows cells remaining after filtering.
 At the end of the filtering, cells should behave like a mixture of gaussian, i.e. you can wrap them in a given number of ellipses.
