@@ -71,11 +71,11 @@ The idea is to exclude unsaturated cells and keep saturated ones, for most of th
 
 After cleaning data, the module produces two scatter plot, showing all cells in term of number of feature (y-axis) and number of reads (x-axis).
 
-![Raw_Cellplot](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/Raw_Cellplot.png)
+![Raw_Cellplot](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/Raw_Cellplot2.png)
 
-The first one, show all cells, and filtering threshold. Cells in red are those being eliminated.
+The first one, show all cells, the ones in red are those being eliminated.
 
-![Filtered_cellplot](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/Filtered_cellplot.png)
+![Filtered_cellplot](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/Filtered_cellplot2.png)
 
 The second one shows cells remaining after filtering.
 At the end of the filtering, cells should behave like a mixture of gaussian, i.e. you can wrap them in a given number of ellipses.
