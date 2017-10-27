@@ -57,9 +57,11 @@ prop_sp | float | Maximum proportion of reads mapping to exogenous features | 0.
 
 For each cell, the module produces a saturation plot. Briefly, considering count for a cell, the module resamples increasing number of reads and count the number of unique feature detected. 
 After this sampling two main profiles can be observed :
-\includegraphics[width=0.5\textwidth]{Saturation_curve_1.pdf}
-\includegraphics[width=0.5\textwidth]{Saturation_curve_2.pdf}
-Left : unsaturated cell, Right : saturated cell
+![unsaturated](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/Saturation_curve_1.png)
+unsaturated cell
+![Saturated](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/Saturation_curve_2.png)
+saturated cell
+
 
 The idea is to exclude unsaturated cells and keep saturated ones, for most of the information from saturated cells has been captured, whereas unsaturated cells miss a piece of information. 
 
@@ -67,9 +69,11 @@ The idea is to exclude unsaturated cells and keep saturated ones, for most of th
 
 After cleaning data, the module produces two scatter plot, showing all cells in term of number of feature (y-axis) and number of reads (x-axis).
 
-\includegraphics[width=0.5\textwidth]{Raw_Cellplot.pdf}
+![Raw_Cellplot](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/Raw_Cellplot.png)
 
-![Filtered_cellplot](Single-cell-RNA-seq/Images/Filtered_cellplot.pdf )
+The first one, show all cells, and filtering threshold. Cells in red are those being eliminated.
 
-The first one, show all cells, and filtering threshold. Cells in red are those being eliminated. The second one shows cells remaining after filtering.
+![Filtered_cellplot](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/Filtered_cellplot.png)
+
+The second one shows cells remaining after filtering.
 At the end of the filtering, cells should behave like a mixture of gaussian, i.e. you can wrap them in a given number of ellipses.
