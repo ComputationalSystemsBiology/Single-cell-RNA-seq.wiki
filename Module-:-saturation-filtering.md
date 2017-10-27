@@ -23,7 +23,7 @@ plot_option | string | Option for plots generation: All  all plot, Dots only sca
 detection_threshold | integer | Minimal number of reads to consider a feature as detected | 10  
 expression_option | string | Type of feature to consider (Endogenous, Nuclear or All)  | Endogenous  
 saturation_threshold | float| Minimal saturation (0.7 seem appropriate for most experiment) | 0.7
-norm_threshold | float | Minimal probability to observe fitting value distribution under Gaussian assumption (Shapiro test), optimal value should be between 0.01 and 0.0001 | 0.01
+norm_threshold | float | Minimal probability to observe fitting value distribution under Gaussian assumption (Shapiro test), optimal value should be between 0.01 and 0.001 | 0.01
 rounding | int | Magnitude of total count rounding when resampling reads (10000 is appropriate for SmartSeq data, 100 is better for Drop-Seq data) | 10000
 n_cores | int | Number of threads used for saturation analysis | 2
 prop_mt | float | Maximum proportion of reads mapping to mitochondrial features | 0.1  
@@ -37,16 +37,16 @@ nb_filters | int | Minimum number of failures triggering removal | 1
 	<module>saturation-filtering</module>
 	<parameters>
 		<parameter>
-			<name>plot_option</name>
-			<value>Dots</value>	
+			<name>norm_threshold</name>
+			<value>0.001</value>	
 		</parameter>
 		<parameter>
-			<name>reads_threshold</name>
-			<value>500000</value>	
+			<name>rounding</name>
+			<value>1000</value>	
 		</parameter>
 		<parameter>
-			<name>expression_threshold</name>
-			<value>1500</value>	
+			<name>n_cores</name>
+			<value>12</value>	
 		</parameter>
 	  </parameters>
 </step>
