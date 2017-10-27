@@ -27,6 +27,7 @@ reads_threshold | integer | Minimal number of mapped reads to keep a cell| 200 0
 reads_option | string | Type of features to consider for reads counting (Endogenous, Nuclear or All) | Endogenous  
 prop_mt | float | Maximum proportion of reads mapping to mitochondrial features | 0.1  
 prop_sp | float | Maximum proportion of reads mapping to exogenous features | 0.5
+nb_filters | int | Minimum number of failures triggering removal | 1
 
  * **Configuration example**
 
