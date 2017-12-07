@@ -1,11 +1,12 @@
 Here are the most common errors detected while using Eoulsan.
 
 ### Incorrect use of workflow file
-`Error while executing eoulsan: The "whitelist" port (whitelistumi format) of step "umistepextract" is not linked`
-`Error while executing eoulsan: the "parameters" tag contains an unknown tag: step.`
+`The "whitelist" port (whitelistumi format) of step "umistepextract" is not linked`
+
+`the "parameters" tag contains an unknown tag: step.`
 
 ### Errors linked to Docker 
-`Request error: POST unix://localhost:80/containers/9324215a4a9b0f32ad7a775e7e128f1f87dd/start: 500`
+`Request error: POST unix://localhost:80/containers/9324215a4a9b0f32a/start: 500`
 
 ### Errors in galaxytools / galaxy format
 `Error while executing eoulsan: Unknown module: umi`
