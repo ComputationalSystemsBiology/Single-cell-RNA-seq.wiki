@@ -1,0 +1,1 @@
+Some instructions on how to build and add a module to Eoulsan
