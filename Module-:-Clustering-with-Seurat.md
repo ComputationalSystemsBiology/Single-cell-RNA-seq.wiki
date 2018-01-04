@@ -62,7 +62,7 @@ sparse | Boolean | Weither to use sparse matrix to store graph (recommanded for 
  * **Configuration example**
 
 ```    
-<step id="QC" skip="false">
+<step id="Clustering" skip="false">
 	<module>clustering-seurat</module>
 	<parameters>
 		<parameter>
