@@ -5,7 +5,7 @@ This module allow removal of bad quality cells from dataset based on distance fr
 
 * **Internal name :** reducer
 * **Avalaible :** local mode
-* **Input Ports :** 
+
 * **Input Ports :** 
   *  none, takes as input the design file furnished to Eoulsan
 
