@@ -1,3 +1,9 @@
+# Introduction
+
+There are two ways of adding a module in Eoulsan. One is to create a new java module, the other is to wrapp your module with a galaxytool xml. As your tool is meant to be included in a workflow you should have a way to place it in the flow of the analysis. This is achieved by creating Dataformat specific to your module, that define the inputs and outputs of your module.
+
+So the next sections introduce the creation of a DataFormat, and then of a java module, a docker image or a Galaxy tool.
+
 # Add a new DataFormat
 
 ## DataFormat
