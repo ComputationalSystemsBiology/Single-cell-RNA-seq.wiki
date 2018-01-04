@@ -13,7 +13,7 @@ The easier one is to write a Galaxy DataFormat XML file as described : https://g
 
 The alternative is to integrate the XML file in your package in a f java/META-INF/services/xmldataformats directory and add the files name in a META-INF/services/fr.ens.biologie.genomique.eoulsan.data.XMLDataFormat.
 
-# Write a new Java Class}
+# Write a new Java Class
 
 ## Coding Policy
 Your code should respect Java coding policy and Eoulsan coding policy
