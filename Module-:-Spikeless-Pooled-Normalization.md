@@ -1,6 +1,6 @@
-# Module : Cell Data Extractor
+# Module : Spikeless Pooled Normalization
 
-This module allow removal of bad quality cells from dataset based on distance from median.
+This module estimate size factor for all cells.
 
 
 * **Internal name :** scpoolednormalization
