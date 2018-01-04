@@ -19,7 +19,6 @@ This module allow removal of bad quality cells from dataset based on saturation.
 
 Parameter | Type | Description | Default Value  
 |---|---|---|---|
-plot_option | string | Option for plots generation: All  all plot, Dots only scatter plots,  Saturation only saturation plots | All
 detection_threshold | integer | Minimal number of reads to consider a feature as detected | 10  
 expression_option | string | Type of feature to consider (Endogenous, Nuclear or All)  | Endogenous  
 saturation_threshold | float| Minimal saturation (0.7 seem appropriate for most experiment) | 0.7
