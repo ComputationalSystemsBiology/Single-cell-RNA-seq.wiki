@@ -32,7 +32,7 @@ color_by | string | Column to use to color cells on plot | State
  * **Configuration example**
 
 ```    
-<step id="QC" skip="false">
+<step id="Lineage" skip="false">
 	<module>lineage-monocle</module>
 	<parameters>
 		<parameter>
