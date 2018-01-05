@@ -121,5 +121,5 @@ Let "in" be the average distance of this cell to all cells from the same cluster
 
 ![sil](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/silhouettePlot.png)
 
-Here we clearly see a poor clustering, as one group shows only negative silhouette.
+Here we clearly see a poor clustering, as one group shows only negative silhouette values.
  
