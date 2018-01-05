@@ -76,4 +76,50 @@ sparse | Boolean | Weither to use sparse matrix to store graph (recommanded for 
 
 ## Interpreting output files
 
+# Mean-dispersion plot (Seurat)
+
+Seurat estimates (by maximum likelihood) the mean of expressed (non zero) values and estimates (by maximum likelihood) standard deviation from the mean. Then genes are grouped according to their mean expression, and a z-score is calculated for each standard deviation. Z-scores and mean are then plotted.
+
+
+![Mean-disp](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/seuratFittedVariation.png)
+
+Labels indicate kept genes. Here, a group of genes on the left seems to clearly separate from the others. These are probably noisy genes and should be removed. On the contrary, some high mean genes with high dispersion were removed, while potentially gathering interesting informations.
+
+# Mean-dispersion plot (Scran)
+
 Coming soon
+
+# PCs significativity plots
+
+Based on conserved genes (annotated as boolean in the genes metadata file), Seurat compute PCA on the data matrix. Then using Jackstraw randomizations it estimate important components. Briefly, at each Jackstraw iteration, a fraction of the genes are randomized. After numerous repetition of the process, a null distribution of the weights of each gene on the components of PCA is obtained. Genes showing weights significantly higher than randomly expected may be informational genes. Moreover, components correlated to these genes are strongly descriptive of the data. It is supposed that these components reflect latent variable (cell type, differenciation, etc...) and thus they must be conserved. Others components are considered noisy components.
+
+To discriminate between informative and non-informative components, Seurat tests if more strongly significant genes (defined by significativity threshold) are found than would be expected under uniform distribution of the p-values.
+
+![PCs1](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/PCSignificativityPlots.png)
+
+The above plot, shows the QQplot of the expected p-values and the observed p-values. Significant PCs should show nearly vertical plot. The module always keeps at least 2 PCs, weither they are both informative or not.
+
+# PCs Heatmap
+
+The module then calculate the heatmap of the genes more correlated to the each conserved PC, using the 200 cells (or all cells if you have less than 200).
+
+![PCs2](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/PCsHeatmap.png)
+
+Here the heatmap clearly shows spurious PCs selection, because PC1 seems noisy and driven by only a few extreme cells and PC2 show no informative gene.
+
+# Clustering
+
+Details on clustering coming soon
+
+The module plots a T-SNE projection of the cells, coloring them by cluster.
+
+ ![TSNE](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/clusterPlot.png)
+
+Here, poorly separated clusters are shown. The quality of the clustering can be assessed using the silhouette plot of the data. Silhouette value is calculated for all cell.
+
+Let "in" be the average distance of this cell to all cells from the same cluster, and "next" be the minimal average distance of this cell to all cells from another cluster. Then the silhouette value "sil", is defined as sil = next - in / max(in, next). Thus for each cell, silhouette value goes from -1 to 1. Negative silhouette value indicate mis-clustered elements, and positive values indicate well clustered elements. A good clustering should then show a lot of positive values close to 1.
+
+![sil](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/silhouettePlot.png)
+
+Here we clearly see a poor clustering, as one group shows only negative silhouette.
+ 
