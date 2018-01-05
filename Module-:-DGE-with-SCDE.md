@@ -82,39 +82,35 @@ return.posteriors | boolean | Weither to return or not the posteriors | TRUE
 
 ### Introduction to scde
 
+SCDE uses a mixture model : one distribution is for amplification failures, the other is for success ("real gene expression"). 
+
+First step of the algorithm is to fit the model. Briefly, this steps estimate failure by comparing gene expression between cells, and then use success to fit a negative binomial (thus setting mean and dispersion parameter).
+
+Second step calculates a prior distribution on mean expression, using all genes and all cells.
+
+Third and last step realize a log fold change Bayesian testing. Its results are gathered in the output file. In this file : 
+ - lb column is the lower bound of the 95% HDI (analogous to 95% CI) 
+ - mle is the maximum likelihood estimate of the fold change 
+ - ub is the upper bound of the 95% HDI (analogous to 95% CI)
+ - ce is the bound closer to 0, thus it is a kind of "corrected" estimate
+ - Z is the quantile in a norm Gaussian distribution associated with the probability of the ratio being 0
+ - cZ is the same as Z after correction by benjamini-hochberg procedure
+ - cProbability is the probability associated to cZ
 
 ### Evaluation of model fitting and misfit removal
 
-In order to evaluate goodness of fit of the model, the module calculate the amount of variance from the measured values explained by the model (i.e. r-squared of a linear model where predictive value is the measured value and predicted value is the model value). The model is plotted on a goodness of fit plot :
+In order to evaluate goodness of fit of the model, the module produces several plot for each cell :
 
-![FittingPlot](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/FittingPlot.png)
+![FittingPlot](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/basic.model.fits.png)
 
-Considering that model would be fitted for the majority of cells, we expect the distribution of this values to be "nearly Gaussian" :
+From left to rigth plots are : 
+ - scatter plot of observed count as a function of expected count
+ - same plot with correlation and failures according to the model and 95% CI as a dashed line
+ - probability of failure as a function of expected count
+ - fit of the dispersion as a function of count
 
-![densityFiltered](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/densityFiltered.png)
+The easier way to find a badly fitted model is without a doubt to use the probability of failure plot : 
 
-Misfits are expected to be outliers showing lesser values (see distribution plot below), thus cells showing lesser value are removed one by one, until Shapiro's test returns sufficient probability under Gaussian assumption.
+![fail](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/probDrop.png)
 
-![densityAll](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/densityAll.png)
-
-Shapiro's P-values show an increase of several order of magnitudes after some removals (see p-value as a function of number of removals below). This increase indicates "nearly Gaussian" distribution.
-
-![probaPlot](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/gaussianProbability.png)
-
-The module also plot goodness of fit as a function of Michaelis Menten model maximum, before and after outliers depletion. This allow for visual inspection of the process.
-
-![qualityAll](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/qualityAll.png)
-![qualityFiltered](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/qualityFiltered.png)
-
-### Scatter Plot
-
-After cleaning data, the module produces two scatter plot, showing all cells in term of number of feature (y-axis) and number of reads (x-axis).
-
-![Raw_Cellplot](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/Raw_Cellplot2.png)
-
-The first one, show all cells, the ones in red are those being eliminated.
-
-![Filtered_cellplot](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/Filtered_cellplot2.png)
-
-The second one shows cells remaining after filtering.
-At the end of the filtering, cells should behave like a mixture of gaussian, i.e. you can wrap them in a given number of ellipses.
+One of the model hypothesis is that failure is more likely to occur with few transcripts. So we expect to see high probabilities on the left of the plot, and low probabilities on its right. The left plot shows this kind of distribution, but the right one is nearly uniform indicating a problem with model fitting.
