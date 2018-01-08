@@ -87,7 +87,9 @@ Labels indicate kept genes. Here, a group of genes on the left seems to clearly 
 
 # Mean-dispersion plot (Scran)
 
-Coming soon
+Scran fits a non linear model across mean and variance of genes using local regression (LOESS). If spike-ins are given this fitting reflects the technical variability, and you should keep genes clearly above what would be expected by technical variations (for they hold much of the biological information). If no spikes are given, the model will expect most of the variance to be technical. Thus this method should be used if spike-ins are available.
+
+![MeanVar](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/ScranMeanVar.png)
 
 # PCs significativity plots
 
