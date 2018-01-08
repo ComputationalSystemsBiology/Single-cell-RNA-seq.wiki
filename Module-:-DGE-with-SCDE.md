@@ -114,3 +114,48 @@ The easier way to find a badly fitted model is without a doubt to use the probab
 ![fail](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/probDrop.png)
 
 One of the model hypothesis is that failure is more likely to occur with few transcripts. So we expect to see high probabilities on the left of the plot, and low probabilities on its right. The left plot shows this kind of distribution, but the right one is nearly uniform indicating a problem with model fitting.
+
+## Design file format
+
+This module requires a v2 design file.
+The design file must contain experiments with the columns attribute, indicating required columns for grouping the cells, and a comparisons attribute, listing and naming required comparisons. 
+
+The module can handle model attribute as for DESeq2, however it will not build a GLM, therefore it will uniquely test factors separately or one interaction of factors.
+
+
+```
+[Header]
+DesignFormatVersion=2
+Project=designExample
+ProjectDescription=Example of design file for single cell DGE analysis
+Owner=Geoffray Brelurut
+
+GenomeFile=genome://mm10
+GffFile=gff://mm10
+
+
+[Experiments]
+Exp.1.name=exp1
+Exp.1.skip=False
+Exp.1.columns=type+day
+Exp.1.comparisons=WT1_vs_KO1:typeWT%dayday1_vs_typeKO%dayday1;\
+WT2_vs_KO2:typeWT%dayday2_vs_typeKO%dayday2
+
+Exp.2.name=exp2
+Exp.2.skip=false
+Exp.2.model=~type+day+type:day
+Exp.2.comparisons=WT1_vs_KO1:typeWT%dayday1_vs_typeKO%dayday1;\
+WT2_vs_KO2:typeWT%dayday2_vs_typeKO%dayday2
+
+[Columns]
+SampleId	SampleName	Reads		Condition	Reference	Exp.1.RepTechGroup Exp.2.type		Exp.2.day	Exp.2.RepTechGroup	Exp.3.Condition	Exp.3.RepTechGroup
+s1a		Sample1a	sample1a.fastq	WT-day1		1		WT-day1			WT			day1		WT-day1			WT		WT-day1
+s1b		Sample1b	sample1a.fastq	WT-day1		0		WT-day1			WT			day1		WT-day1			WT		WT-day1
+s2a		Sample2a	sample2a.fastq	WT-day2		2		WT-day2			WT			day2		WT-day2			WT		WT-day2
+s2b		Sample2b	sample2b.fastq	WT-day2		0		WT-day2			WT			day2		WT-day2			WT		WT-day2
+s3a		Sample3a	sample3a.fastq	KO-day1		3		KO-day1			KO			day1		KO-day1			KO		KO-day1
+s3b		Sample3b	sample3b.fastq	KO-day1		0		KO-day1			KO			day1		KO-day1			KO		KO-day1
+s4a		Sample4a	sample4a.fastq	KO-day2		0		KO-day2			KO			day2		KO-day2			KO		KO-day2
+s4b		Sample4b	sample4b.fastq	KO-day2		0		KO-day2			KO			day2		KO-day2			KO		KO-day2
+
+```
