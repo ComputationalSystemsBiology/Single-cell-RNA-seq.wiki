@@ -111,7 +111,9 @@ Here the heatmap clearly shows spurious PCs selection, because PC1 seems noisy a
 
 # Clustering
 
-Details on clustering coming soon
+First, Seurat builds a K-Nearest Neighbor graph and adjust edges weight using Jaccard distance. Let E1 and E2 be the nearest neighbors of respectivily cell 1 and cell 2. Then the Jaccard distance J between those cells is 1- |E1 U E2 |/|E1 E2|. So, if E1 = E2, J = 0 and if E1 and E2 have no common element J = 1. So J represents the proportion of shared neighbors between two cells.
+
+Secondly, the graph is refined to increase modularity. Modularity is a value between -1 and 1. For cells in distinct clusters modularity is equal to 0. When cells share a cluster, modularity increases with the weight between those cells, and decreases when weights between those cells and other cells increase. The algorithm starts with each cells in its own clusters. The it group cells in order to increase modularity. Then groups are considered a single node, and weights are recalculated. Then the first phase is repeated on the new graph, until no increase in modularity can be achieved. SLM, Louvain and Louvain.modularity are variations of this algorithm. 
 
 The module plots a T-SNE projection of the cells, coloring them by cluster.
 
