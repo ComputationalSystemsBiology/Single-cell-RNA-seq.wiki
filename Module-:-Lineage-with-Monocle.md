@@ -54,4 +54,14 @@ color_by | string | Column to use to color cells on plot | State
 
 ## Interpreting output files
 
-Coming soon
+### Mean-dispersion plot
+
+Gene selection is conducted on log transformed data. Maximum Likelihood Estimate for mean and dispersion parameter of a Negative Binomial are calculated. The results are shown in the following plot. Only genes showing sufficient (user defined) gene expression and dispersion are kept for following analysis. Those genes appear in black. The red line is the estimate of dispersion as a function of mean.
+
+![meanVar](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/monocleMeanVar.png)
+
+### Lineage plot
+
+The end product of the module is the lineage plot. Briefly, Monocle learns a minimal spanning tree from the data and then projects the tree on a two dimensional space. This tree is supposed to reflect the evolution of genes expression across an activation or a differentiation path. If the extremities of the plot are stable, branching points depends greatly on the data. We suggest to use it more like a way to challenge an hypothesis (supposing it really occurs, are my data really reflecting this process ?) than a reliable reconstruction of the process.
+
+![lineage](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/monocle.png)
