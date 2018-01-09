@@ -18,3 +18,7 @@ add these options to the configuration file:
 
 `main.docker.uri=unix:///var/run/docker.sock`
 
+### Errors in mapping step
+
+STAR error 102 : one of your mapper arguments is not used. Check your workflow file.
+
