@@ -22,7 +22,7 @@ Parameter | Type | Description | Default Value
 mode | string | Use Endogenous or Nuclear genes | Endogenous 
 color_by | string | Name of the column to use for cell plotting   | Condition
 length_correction | boolean | Weither to correct for feature length or not before plotting (increase computation time) | False
-mode | string | Consider Endogenous or Nuclear genes | Endogenous
+
 
 * **Configuration example**
 
