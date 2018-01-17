@@ -22,7 +22,7 @@ Parameter | Type | Description | Default Value
 detection_threshold | integer | Minimal number of reads to consider a feature as detected | 10  
 expression_option | string | Type of feature to consider (Endogenous, Nuclear or All)  | Endogenous  
 saturation_threshold | float| Minimal saturation (0.7 seem appropriate for most experiment) | 0.7
-norm_threshold | float | Minimal probability to observe fitting value distribution under Gaussian assumption (Shapiro test), optimal value should be between 0.01 and 0.001 | 0.01
+fit_threshold | float | Minimal fitting value to keep a cell  | 0.97
 rounding | int | Magnitude of total count rounding when resampling reads (10000 is appropriate for SmartSeq data, 100 is better for Drop-Seq data) | 10000
 n_cores | int | Number of threads used for saturation analysis | 2
 prop_mt | float | Maximum proportion of reads mapping to mitochondrial features | 0.1  
@@ -36,8 +36,8 @@ nb_filters | int | Minimum number of failures triggering removal | 1
 	<module>saturation-filtering</module>
 	<parameters>
 		<parameter>
-			<name>norm_threshold</name>
-			<value>0.001</value>	
+			<name>fit_threshold</name>
+			<value>0.97</value>	
 		</parameter>
 		<parameter>
 			<name>rounding</name>
@@ -79,13 +79,11 @@ Considering that model would be fitted for the majority of cells, we expect the 
 
 ![densityFiltered](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/densityFiltered.png)
 
-Misfits are expected to be outliers showing lesser values (see distribution plot below), thus cells showing lesser value are removed one by one, until Shapiro's test returns sufficient probability under Gaussian assumption.
+Misfits are expected to be outliers showing lesser values (see distribution plot below).
 
 ![densityAll](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/densityAll.png)
 
-Shapiro's P-values show an increase of several order of magnitudes after some removals (see p-value as a function of number of removals below). This increase indicates "nearly Gaussian" distribution.
-
-![probaPlot](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/gaussianProbability.png)
+We observed that misfits are linked to bad quality cells. Removing these cells using a threshold on filtering, typically 0.97, yields good filtering properties.
 
 The module also plot goodness of fit as a function of Michaelis Menten model maximum, before and after outliers depletion. This allow for visual inspection of the process.
 
