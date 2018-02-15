@@ -8,7 +8,7 @@ barcodes and append these to the read name also.
 
 * **Input Ports :** 
   * fastq
-  * wihtelist_umi: text file with a list of correct cell barcodes (whitelist.txt)
+  * whitelist_umi: text file with a list of correct cell barcodes (whitelist.txt)
 
 * **Output Ports** :
   * fastq
