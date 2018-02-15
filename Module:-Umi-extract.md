@@ -1,5 +1,3 @@
-# Module : Umi extract
-
 Extract UMI barcode from a read and add it to the read name, leaving
 any sample barcode in place. Can deal with paired end reads and UMIs
 split across the paired ends. Can also optionally extract cell
