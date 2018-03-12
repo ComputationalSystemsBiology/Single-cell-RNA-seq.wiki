@@ -50,6 +50,10 @@ It can be constructed as for getInputPorts(), but using a new OutputPortsBuilder
 
 **fr.ens.biologie.genomique.eoulsan.core.Module :** This file gathers a list of all object for Eoulsan to use. You need to add this file to your package in java/META-INF/services/ directory, and add to this file your modules.
 
+### Input files
+
+When importing a file, you can use either a File object (from Java.IO) or a DataFile object (from eoulsan). The difference is that if the Datafile is compressed, eoulsan will deal with compression when opening the file.
+
 ## Interacting with Docker images 
 
 ### Communicate with a Docker image
