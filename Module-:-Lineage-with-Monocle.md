@@ -17,7 +17,7 @@ This module infers lineage using Monocle 2.
 
 Parameter | Type | Description | Default Value  
 |---|---|---|---|
-exp_family | text | Expression model family, should be one of : negbinomial, negbinomial_size | negbinomial 
+exp_family | text | Expression model family, should be one of : negbinomial, negbinomial.size | negbinomial 
 detection_threshold | float | Gene detection parameter  | 0.1
 bypass | text | Use monocle native (native) normalization or bypass (bypass) using eoulsan normalization | bypass
 select_genes | boolean | Weither to reduce gene set or not for dimensionnality reduction | False
