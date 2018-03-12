@@ -1,6 +1,6 @@
 # Module : Cell Data Extractor
 
-This module allow removal of bad quality cells from dataset based on distance from median.
+This module extract metadata table from design file.
 
 
 * **Internal name :** reducer
