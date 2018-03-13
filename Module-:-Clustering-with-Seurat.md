@@ -20,8 +20,8 @@ This module cluster cells using given algorithm.
 
 Parameter | Type | Description | Default Value  
 |---|---|---|---|
-normalize | boolean | weither to normalize data or not | True 
-scale | boolean | weither to scale data or not  | True
+normalize | boolean | whether to normalize data or not | True 
+scale | boolean | whether to scale data or not  | True
 
   * Parameters for gene filtering on expression
 
@@ -52,11 +52,11 @@ score_threhsold | float | Significativity threshold for a gene on one component 
 
 Parameter | Type | Description | Default Value  
 |---|---|---|---|
-resolution| float | Resolution parameter for clustering | 0.8
-k | int | Number of nearest neighbours to consider | 30
-k_scale | int | Granularity option for k | 25
+resolution| float | Resolution parameter for clustering (the lower it is the larger clusters are)| 0.8
+k | int | Number of nearest neighbours to consider (the higher it is the larger clusters are) | 30
+k_scale | int | Granularity option for k (steps for increasing number of neighbours) | 25
 algorithm | text | Which clustering algorithm to use : must be one of Louvain, Louvain.multilevel, or SLM | SLM
-sparse | Boolean | Weither to use sparse matrix to store graph (recommanded for 10X data) | False
+sparse | Boolean | Whether to use sparse matrix to store graph (recommanded for 10X data) | False
 
 
  * **Configuration example**
