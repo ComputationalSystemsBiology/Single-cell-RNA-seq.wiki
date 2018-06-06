@@ -1,6 +1,6 @@
 # Module : Features Metadata Extractor
 
-This module extract information about features from annotation file.
+This module extracts information about features from annotation file.
 
 
 * **Internal name :** featuresmetadataextractor
