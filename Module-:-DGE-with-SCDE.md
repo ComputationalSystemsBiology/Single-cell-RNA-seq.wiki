@@ -1,6 +1,6 @@
 # Module : DGE with SCDE
 
-This module calculate for each gene the probability of differential expression.
+This module calculates for each gene the probability of differential expression.
 
 
 * **Internal name :** scde
@@ -20,7 +20,7 @@ This module calculate for each gene the probability of differential expression.
 Parameter | Type | Description | Default Value  
 |---|---|---|---|
 n.cores | int | Number of cores to use | 1
-model.group.col | string | Name of the column if cells must be grouped for model fitting (NULL if no grouping is necessary) | NULL
+model.group.col | string | Name of the column from the design file if cells must be grouped for model fitting (NULL if no grouping is necessary) | NULL
 prior.length | int | Number of points for prior calculation |  400
 batch.col | string | Name of the column indicating batches, if batch correction is required (else NULL)   | NULL  
 n.randomizations| int| Number of randomization for testing | 150
@@ -36,7 +36,7 @@ failure.threshold | int | Number of reads indicating a gene failed amplification
 max.pairs | int | Maximum number of comparisons that should be performed per group for estimation of dropout rate | 5000
 min.pairs | int | Minimum number of comparisons that should be performed per group for estimation of dropout rate | 10
 poisson.param | float | Parameter of the Poisson distribution used to model failures | 0.1
-linear.fit | boolean | Weither to use linear fit for model fitting (highly recommanded) | TRUE
+linear.fit | boolean | Whether to use linear fit for model fitting (highly recommended) | TRUE
 min.theta | float | Minimum for the dispersion parameter of the negative binomial | 0.01
 max.theta | float | Maximum for the dispersion parameter of the negative binomial | 100
 
@@ -44,7 +44,7 @@ max.theta | float | Maximum for the dispersion parameter of the negative binomia
 
 Parameter | Type | Description | Default Value  
 |---|---|---|---|
-save.prior.plot | boolean | Weither to save or not prior plot | TRUE
+save.prior.plot | boolean | Whether to save or not prior plot | TRUE
 pseudocount | int | Pseudocount to add to observation before log transforming them | 1
 quantile | float | Quantile used to set maximum expression value | 0,999
 max.value | float | Alternative to quantile, maximum expression value | NULL
@@ -53,7 +53,7 @@ max.value | float | Alternative to quantile, maximum expression value | NULL
 
 Parameter | Type | Description | Default Value  
 |---|---|---|---|
-return.posteriors | boolean | Weither to return or not the posteriors | TRUE
+return.posteriors | boolean | Whether to return or not the posteriors | TRUE
 
  * **Configuration example**
 
@@ -82,45 +82,45 @@ return.posteriors | boolean | Weither to return or not the posteriors | TRUE
 
 ### Introduction to scde
 
-SCDE uses a mixture model : one distribution is for amplification failures, the other is for success ("real gene expression"). 
+SCDE uses a mixture model : one distribution is for amplification failures (ie, dropouts), the other is for successful amplification (ie, "real" gene expression). 
 
-First step of the algorithm is to fit the model. Briefly, this steps estimate failure by comparing gene expression between cells, and then use success to fit a negative binomial (thus setting mean and dispersion parameter).
+The first step of the algorithm is to fit the model. Briefly, this steps estimates failure by comparing gene expression between cells, and then uses success to fit a negative binomial (thus setting mean and dispersion parameters).
 
-Second step calculates a prior distribution on mean expression, using all genes and all cells.
+Secondly a prior distribution on mean expression is calculated, using all genes and all cells.
 
-Third and last step realize a log fold change Bayesian testing. Its results are gathered in the output file. In this file : 
- - lb column is the lower bound of the 95% HDI (analogous to 95% CI) 
- - mle is the maximum likelihood estimate of the fold change 
- - ub is the upper bound of the 95% HDI (analogous to 95% CI)
- - ce is the bound closer to 0, thus it is a kind of "corrected" estimate
- - Z is the quantile in a norm Gaussian distribution associated with the probability of the ratio being 0
- - cZ is the same as Z after correction by benjamini-hochberg procedure
- - cProbability is the probability associated to cZ
+The last step consists in a Bayesian test on the log-fold change in expression values. Its results are gathered in the output file containing : 
+ - lb: lower bound of the 95% HDI or highest density interval (analogous to 95% CI or confidence interval) 
+ - mle: maximum likelihood estimate of the fold change 
+ - ub: upper bound of the 95% HDI (analogous to 95% CI)
+ - ce: the bound closer to 0
+ - Z: quantile in a norm Gaussian distribution associated with the probability of the ratio being 0
+ - cZ: same as Z after correction by Benjamini-Hochberg procedure
+ - cProbability: probability associated to cZ
 
 ### Evaluation of model fitting and misfit removal
 
-In order to evaluate goodness of fit of the model, the module produces several plot for each cell :
+In order to evaluate the goodness of fit of the model, the module produces several plots for each cell :
 
 ![FittingPlot](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/basic.model.fits.png)
 
-From left to rigth plots are : 
+Plots from left to right : 
  - scatter plot of observed count as a function of expected count
  - same plot with correlation and failures according to the model and 95% CI as a dashed line
  - probability of failure as a function of expected count
  - fit of the dispersion as a function of count
 
-The easier way to find a badly fitted model is without a doubt to use the probability of failure plot : 
+The easiest way to find a badly fitted model is without a doubt to use the probability of failure plot : 
 
 ![fail](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/probDrop.png)
 
-One of the model hypothesis is that failure is more likely to occur with few transcripts. So we expect to see high probabilities on the left of the plot, and low probabilities on its right. The left plot shows this kind of distribution, but the right one is nearly uniform indicating a problem with model fitting.
+One of the model's hypothesis is that failure is more likely to occur with few transcripts. So we expect to see high probabilities on the left of the plot, and low probabilities on the right. The left plot shows this kind of distribution, but the right one is nearly uniform indicating a problem with model fitting.
 
 ## Design file format
 
 This module requires a v2 design file.
-The design file must contain experiments with the columns attribute, indicating required columns for grouping the cells, and a comparisons attribute, listing and naming required comparisons. 
+The design file must contain experiments with the columns attribute, indicating required columns for grouping the cells, and a comparisons attribute, listing and naming the required comparisons. 
 
-The module can handle model attribute as for DESeq2, however it will not build a GLM, therefore it will uniquely test factors separately or one interaction of factors.
+The module can handle model attributes as for DESeq2, however it will not build a GLM, therefore it will uniquely test factors separately or an interaction of factors.
 
 
 ```
