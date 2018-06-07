@@ -1,6 +1,6 @@
 # Module : Matrix Creator
 
-This module merges expression files into one expression matrix
+This module merges expression files from each cell into one expression matrix
 
 
 * **Internal name :** matrixcreator
