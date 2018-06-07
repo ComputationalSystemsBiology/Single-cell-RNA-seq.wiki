@@ -1,6 +1,6 @@
 # Module : MAD-filtering
 
-This module allow removal of bad quality cells from dataset based on distance from median.
+This module removes bad quality cells from the dataset based on distance from median.
 
 
 * **Internal name :** MAD-filtering
@@ -55,13 +55,13 @@ nb_filters | int | Minimum number of failures triggering removal | 1
 
 ### Scatter Plot
 
-After cleaning data, the module produces two scatter plot, showing all cells in term of number of feature (y-axis) and number of reads (x-axis).
+After cleaning the data, the module produces two scatter plot, showing all cells in term of number of feature (y-axis) and number of reads (x-axis).
 
 ![Raw_Cellplot](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/Raw_Cellplot.png)
 
-The first one, show all cells, red ones are those being eliminated.
+The first one shows all cells. The red ones are those being eliminated.
 
 ![Filtered_cellplot](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/Filtered_cellplot.png)
 
-The second one shows cells remaining after filtering.
-At the end of the filtering, cells should behave like a mixture of gaussian, i.e. you can wrap them in a given number of ellipses.
+The second one shows the remaining cells after filtering.
+At the end of the filtering, cells should behave like a mixture of gaussians, i.e. you can wrap them in a given number of ellipses.
