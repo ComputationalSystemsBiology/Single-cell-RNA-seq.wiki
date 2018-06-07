@@ -1,13 +1,13 @@
-# Downloader For Array Express Website
+# Downloader for Array Express Website
 
-Just run the program giving it the accession of an experiment (for example : E-MTAB-2600).
+Just run the program by giving it the accession number of an experiment (for example : E-MTAB-2600).
 
 ```
 arrayExpressDownloader.sh E-MTAB-2600
 ```
 
-In the directory from where it is launch, it writes a .info file gathering infos on the experiment.
-It creates a "Reads" directory, where samples are downloaded and compress to bz2.
+In the directory from where it is launched, it writes an .info file gathering information about the experiment.
+It also creates a "Reads" directory, where samples are downloaded and compressed to bz2.
 
 
 
@@ -15,4 +15,4 @@ It creates a "Reads" directory, where samples are downloaded and compress to bz2
 
 ## Note concerning files size
 
-As a first estimate for __smart-seq__ data you should consider 750M by file. Considering 2 files by cell, thus the space required by one experiment would be 1.5 Go times the number of cells.
+As an estimate for __SMART-seq__ data you should consider 750Mo for each file. Since each cell has 2 files (paired-end sequencing), the space required by one experiment would be 1.5 Go times the number of cells.
