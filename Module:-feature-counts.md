@@ -11,7 +11,9 @@ Assign reads to genes.
   * text_txt: text file with a list reads/UMI that have been successfully assigned to a gene.
 
 * **Optional parameters :** 
-  * format: file format of input alignment - SAM or BAM (default: SAM)
+Parameter | Type | Description | Default Value  
+|---|---|---|---|
+format | string | file format of the input alignment (SAM or BAM) | SAM
 
 
 More info: http://bioinf.wehi.edu.au/featureCounts/
