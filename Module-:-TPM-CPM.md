@@ -3,7 +3,9 @@
 This module estimates size factors for all cells.
 
 
-* **Internal names :** TPM & CPM
+* **Internal name :** TPM
+or
+* **Internal name :** CPM
 * **Avalaible :** local mode
 
 * **Input Ports :** 
