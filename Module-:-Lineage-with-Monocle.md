@@ -19,14 +19,14 @@ Parameter | Type | Description | Default Value
 |---|---|---|---|
 exp_family | text | Expression model family, should be one of : negbinomial, negbinomial.size | negbinomial 
 detection_threshold | float | Gene detection parameter  | 0.1
-bypass | text | Use monocle native (native) normalization or bypass (bypass) using eoulsan normalization | bypass
-select_genes | boolean | Weither to reduce gene set or not for dimensionnality reduction | False
+bypass | text | Use Monocle's native (native) normalization or bypass (bypass) using Eoulsan normalization | bypass
+select_genes | boolean | Whether to reduce gene set or not for dimensionality reduction | False
 mean_threshold | float | Minimum mean expression value to keep a gene | 0.5
 dispersion_fold_threshold | float | Minimum fold of dispersion to keep a gene | 1  
-max_dim | int | Maximum number of dimensions to keep after dimensionnality reduction | 2
-reduction_method | int | Dimensionnality reduction method to use, should be one of : DDRTree  or ICA | DDRTree
+max_dim | int | Maximum number of dimensions to keep after dimensionality reduction | 2
+reduction_method | int | Dimensionality reduction method to use, should be one of : DDRTree  or ICA | DDRTree
 norm_method | string | Variance stabilizing method to use, should be one of : vstExprs, log, or none | vstExprs
-reverse | boolean | Weither to represent cells in inverted order or not | False
+reverse | boolean | Whether to represent cells in inverted order or not | False
 color_by | string | Column to use to color cells on plot | State
 
  * **Configuration example**
@@ -62,6 +62,6 @@ Gene selection is conducted on log transformed data. Maximum Likelihood Estimate
 
 ### Lineage plot
 
-The end product of the module is the lineage plot. Briefly, Monocle learns a minimal spanning tree from the data and then projects the tree on a two dimensional space. This tree is supposed to reflect the evolution of genes expression across an activation or a differentiation path. If the extremities of the plot are stable, branching points depends greatly on the data. We suggest to use it more like a way to challenge an hypothesis (supposing it really occurs, are my data really reflecting this process ?) than a reliable reconstruction of the process.
+The end product of the module is a lineage plot. Briefly, Monocle learns a minimal spanning tree from the data and then projects the tree on a two dimensional space. This tree is supposed to reflect the evolution of genes expression across an activation or a differentiation path. If the extremities of the plot are stable, branching points depend greatly on the data. We suggest to use it more as a way to challenge a hypothesis ("supposing this really occurs, does my data really reflect this process ?") than as a reliable reconstruction of the process.
 
 ![lineage](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/monocle.png)
