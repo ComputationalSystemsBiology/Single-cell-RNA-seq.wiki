@@ -1,6 +1,6 @@
 # Module : TPM/CPM
 
-This module estimate size factor for all cells.
+This module estimates size factors for all cells.
 
 
 * **Internal names :** TPM & CPM
@@ -21,7 +21,7 @@ Parameter | Type | Description | Default Value
 |---|---|---|---|
 mode | string | Use Endogenous or Nuclear genes | Endogenous 
 color_by | string | Name of the column to use for cell plotting   | Condition
-length_correction | boolean | Weither to correct for feature length or not before plotting (increase computation time) | False
+length_correction | boolean | Whether to correct for feature length or not before plotting (increases computation time) | False
 
 
 * **Configuration example**
