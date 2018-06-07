@@ -1,6 +1,6 @@
 # Module : threshold-filtering
 
-This module allow removal of bad quality cells from dataset based on user set thresholds.
+This module removes bad quality cells from the dataset based on user-set thresholds.
 
 * **Internal name :** threshold-filtering
 * **Avalaible :** local mode
@@ -53,13 +53,13 @@ nb_filters | int | Minimum number of failures triggering removal | 1
 
 ### Scatter Plot
 
-After cleaning data, the module produces two scatter plot, showing all cells in term of number of feature (y-axis) and number of reads (x-axis).
+After cleaning data, the module produces two scatter plot, showing all cells in term of number of features (y-axis) and number of reads (x-axis).
 
 ![Raw_Cellplot](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/Raw_Cellplot.png)
 
-The first one, show all cells, and filtering threshold. Cells in red are those being eliminated.
+The first one shows all cells, and the filtering thresholds. Cells in red are eliminated.
 
 ![Filtered_cellplot](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/blob/master/Images/Filtered_cellplot.png)
 
-The second one shows cells remaining after filtering.
-At the end of the filtering, cells should behave like a mixture of gaussian, i.e. you can wrap them in a given number of ellipses.
+The second one shows the remaining cells after filtering.
+At the end of the filtering, cells should behave like a mixture of Gaussians, i.e. you can wrap them in a given number of ellipses.
