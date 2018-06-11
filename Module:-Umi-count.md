@@ -1,6 +1,6 @@
 Count UMIs per gene per cell.
 
-* **Internal name :** umi_count
+* **Internal name :** umicount
 * **Avalaible :** local mode
 
 * **Input Ports :** 
