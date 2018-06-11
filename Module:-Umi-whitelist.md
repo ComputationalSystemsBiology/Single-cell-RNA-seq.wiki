@@ -1,6 +1,6 @@
 Identify correct cell barcodes, for umi-based protocols.
 
-* **Internal name :** umi_whitelist
+* **Internal name :** umiwhitelist
 * **Avalaible :** local mode
 
 * **Input Ports :** 
