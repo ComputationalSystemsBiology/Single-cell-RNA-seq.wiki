@@ -3,7 +3,7 @@ any sample barcode in place. Can deal with paired-end reads and UMIs
 split across the two ends. Can also optionally extract cell
 barcodes and append these to the read name.
 
-* **Internal name :** umi_extract
+* **Internal name :** umiextract
 * **Avalaible :** local mode
 
 * **Input Ports :** 
