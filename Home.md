@@ -2,5 +2,15 @@ Welcome to the Single-cell-RNA-seq wiki!
 
 You will find here a short description on the modules available to run a single-cell RNA seq analysis with Eoulsan. For a first use of Eoulsan, please refer to the [tutorials](https://github.com/GenomicParisCentre/eoulsan/wiki) available in the wiki of the [core Eoulsan GitHub](https://github.com/GenomicParisCentre/eoulsan).
 
+Here is a concise view of all the modules available:
 
-
+| Level | Workflow | Step | Module |
+| -------- | -------- | -------- | -------- |  
+| Pre-processing | SmartSeq2 | Extracts a metadata table from the design file | reducer |
+| Pre-processing | SmartSeq2 | Extracts genes metadata from the annotation file | [featuresmetadataextractor](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-Features-Metadata-Extractor) |
+| Pre-processing | 10xGenomics | Create a whitelist of "true" cell barcodes | umiwhitelist | 
+| Pre-processing | 10xGenomics | Extract cell barcodes / UMI | umiextract |
+| Pre-processing | 10xGenomics | Assign reads to genes | featurecounts |
+| Pre-processing | 10xGenomics | Count unique reads per genes per cell | umicount |
+| Analysis | SmartSeq2 | Cells clustering with Seurat | clustering-seurat |
+| Analysis | SmartSeq2 | Differential expression with SCDE | [scde](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-DGE-with-SCDE) |
