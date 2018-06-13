@@ -8,9 +8,9 @@ Here is a concise view of all the modules available:
 | -------- | -------- | -------- | -------- |  
 | Preprocessing | SmartSeq2 | Extracts a metadata table from the design file | [reducer](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-Cell-Data-Extractor) |
 | Preprocessing | SmartSeq2 | Extracts genes metadata from the annotation file | [featuresmetadataextractor](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-Features-Metadata-Extractor) |
-| Preprocessing | 10xGenomics | Create a whitelist of "true" cell barcodes | umiwhitelist | 
-| Preprocessing | 10xGenomics | Extract cell barcodes / UMI | umiextract |
-| Preprocessing | 10xGenomics | Assign reads to genes | featurecounts |
-| Preprocessing | 10xGenomics | Count unique reads per genes per cell | umicount |
+| Preprocessing | 10xGenomics | Create a whitelist of "true" cell barcodes | [umiwhitelist](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-Umi-whitelist) | 
+| Preprocessing | 10xGenomics | Extract cell barcodes / UMI | [umiextract](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-Umi-extract) |
+| Preprocessing | 10xGenomics | Assign reads to genes | [featurecounts](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-feature-counts) |
+| Preprocessing | 10xGenomics | Count unique reads per genes per cell | [umicount](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-Umi-count) |
 | Analysis | SmartSeq2 | Cells clustering with Seurat | [clustering-seurat](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-Cell-Data-Extractor) |
 | Analysis | SmartSeq2 | Differential expression with SCDE | [scde](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-DGE-with-SCDE) |
