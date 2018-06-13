@@ -4,7 +4,7 @@ Count UMIs per gene per cell.
 * **Avalaible :** local mode
 
 * **Input Ports :** 
-  * mapper_results_sam: alignment files (default: sam files).
+  * mapper_results_bam: binary alignment files.
 
 * **Output Ports** :
   * expression_matrix_tsv: matrix of the number of UMI counts per cell and per gene. 
