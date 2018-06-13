@@ -1,1 +1,0 @@
-A quickstart guide to start using Eoulsan
