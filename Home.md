@@ -14,3 +14,5 @@ Here is a concise view of all the modules available:
 | Preprocessing | 10xGenomics | Count unique reads per genes per cell | [umicount](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-Umi-count) |
 | Analysis | SmartSeq2 | Cells clustering with Seurat | [clustering-seurat](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-Cell-Data-Extractor) |
 | Analysis | SmartSeq2 | Differential expression with SCDE | [scde](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-DGE-with-SCDE) |
+| Analysis | SmartSeq2 | Lineage reconstruction with Monocle | [lineage-monocle](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-Lineage-with-Monocle) |
+| Analysis | SmartSeq2 | Quality filtering of cells (MAD) | [MAD-filtering](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-MAD-filtering) |
