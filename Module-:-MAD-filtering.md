@@ -1,6 +1,6 @@
 # Module : MAD-filtering
 
-This module removes bad quality cells from the dataset based on distance from median.
+This module removes bad quality cells from the dataset based on median absolute deviation (MAD).
 
 
 * **Internal name :** MAD-filtering
