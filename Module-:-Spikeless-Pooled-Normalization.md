@@ -21,7 +21,7 @@ Parameter | Type | Description | Default Value
 |---|---|---|---|
 mode | string | Use Endogenous or Nuclear genes | Endogenous 
 color_by | string | Name of the column from the design file to use for cell plotting   | Condition
-precluster | boolean | Whether to precluster cells or not (can decrease computation time)  | FALSE
+precluster | boolean | Whether to precluster cells or not (can decrease computation time)  | False
 min_cluster_size | int | Minimum number of cell per cluster (at most half of the number of cells) | 100
 force_positive | boolean | Whether to force for positive size factor values or not | False
 detection | int | Detection threshold to consider a gene expressed, used for gene filtering before normalizing | 1
