@@ -1,6 +1,6 @@
 # Module : Spikeless Pooled Normalization
 
-This module estimates size factors for all cells.
+This module estimates size factors for each cell (check the [scran paper](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-016-0947-7) for a detailed account).
 
 
 * **Internal name :** scpoolednormalization
