@@ -18,8 +18,8 @@ Here is a concise view of all the single-cells dedicated modules :
 | Analysis | SmartSeq2 | Quality filtering of cells (saturation) | [saturation-filtering](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-saturation-filtering) |
 | Analysis | SmartSeq2 | Quality filtering of cells (thresholds) | [threshold-filtering](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-threshold-filtering) |
 | Analysis | SmartSeq2 | Normalization | [scpoolednormalization](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-Spikeless-Pooled-Normalization) |
-| Analysis | SmartSeq2 | Normalization (TPM/CPM)| [tpm](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-TPM-CPM) or [cpm](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-TPM-CPM) |
-| Analysis | SmartSeq2 | Cells clustering with Seurat | [clustering-seurat](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-Cell-Data-Extractor) |
+| Analysis | SmartSeq2 | Normalization (TPM/CPM)| [tpm or cpm](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-TPM-CPM) |
+| Analysis | SmartSeq2 | Cells clustering with Seurat | [clustering-seurat](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-Clustering-with-Seurat) |
 | Analysis | SmartSeq2 | Differential expression with SCDE | [scde](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-DGE-with-SCDE) |
 | Analysis | SmartSeq2 | Lineage reconstruction with Monocle | [lineage-monocle](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-Lineage-with-Monocle) |
 
