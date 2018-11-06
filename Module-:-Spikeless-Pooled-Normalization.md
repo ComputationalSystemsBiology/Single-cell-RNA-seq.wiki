@@ -19,7 +19,7 @@ This module estimates size factors for each cell (check the [scran paper](https:
 
 Parameter | Type | Description | Default Value  
 |---|---|---|---|
-mode | string | Use Endogenous or Nuclear genes | Endogenous 
+mode | string | Use All, Endogenous, or Nuclear genes | Endogenous 
 color_by | string | Name of the column from the design file to use for cell plotting   | Condition
 precluster | boolean | Whether to precluster cells or not (can decrease computation time)  | False
 min_cluster_size | int | Minimum number of cell per cluster (at most half of the number of cells) | 100
