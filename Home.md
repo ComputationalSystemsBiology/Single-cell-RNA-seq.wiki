@@ -14,7 +14,6 @@ Here is a concise view of all the single-cells dedicated modules :
 | Preprocessing | 10xGenomics | Assign reads to genes | [featurecounts](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-feature-counts) |
 | Preprocessing | 10xGenomics | Count unique reads per genes per cell | [umicount](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module:-Umi-count) |
 | Analysis | SmartSeq2 | Quality filtering of cells (MAD) | [MAD-filtering](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-MAD-filtering) |
-| Analysis | SmartSeq2 | Quality filtering of cells (basic) | [scqualitychecking01](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-quality-checking) |
 | Analysis | SmartSeq2 | Quality filtering of cells (saturation) | [saturation-filtering](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-saturation-filtering) |
 | Analysis | SmartSeq2 | Quality filtering of cells (thresholds) | [threshold-filtering](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-threshold-filtering) |
 | Analysis | SmartSeq2 | Normalization | [scpoolednormalization](https://github.com/ComputationalSystemsBiology/Single-cell-RNA-seq/wiki/Module-:-Spikeless-Pooled-Normalization) |
